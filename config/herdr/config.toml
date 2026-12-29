@@ -1,0 +1,6 @@
+onboarding = false
+[keys]
+prefix = "ctrl+space"
+
+[ui]
+right_click_passthrough_modifier = "ctrl"

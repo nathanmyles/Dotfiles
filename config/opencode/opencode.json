@@ -1,17 +1,103 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "permission": {
-    "*": "ask",
-    "read": {
-      "*": "allow",
-      "*.opencode/auth.json": "deny",
-      "*.env": "deny",
-      "*.env.*": "deny"
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "ask" },
+
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.opencode/auth.json", "effect": "deny" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.envrc", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "read", "resource": "*.env.*.example", "effect": "allow" },
+    { "action": "read", "resource": "*.env.sample", "effect": "allow" },
+    { "action": "read", "resource": "*.env.*.sample", "effect": "allow" },
+
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git *", "effect": "allow" },
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "grep *", "effect": "allow" },
+    { "action": "shell", "resource": "head *", "effect": "allow" },
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "echo *", "effect": "allow" },
+    { "action": "shell", "resource": "tail *", "effect": "allow" },
+    { "action": "shell", "resource": "find *", "effect": "allow" },
+    { "action": "shell", "resource": "sort *", "effect": "allow" },
+    { "action": "shell", "resource": "true", "effect": "allow" },
+
+    { "action": "grep", "resource": "*", "effect": "allow" },
+    { "action": "glob", "resource": "*", "effect": "allow" },
+    { "action": "question", "resource": "*", "effect": "allow" },
+
+    { "action": "external_directory", "resource": "~/Worktrees/*", "effect": "allow" },
+    { "action": "edit", "resource": "~/Worktrees/*", "effect": "allow" },
+    { "action": "edit", "resource": "*.opencode/auth.json", "effect": "deny" },
+    { "action": "edit", "resource": "*.env", "effect": "deny" },
+    { "action": "edit", "resource": "*.env.*", "effect": "deny" },
+    { "action": "edit", "resource": "*.envrc", "effect": "deny" },
+    { "action": "edit", "resource": "*.env.example", "effect": "allow" },
+    { "action": "edit", "resource": "*.env.*.example", "effect": "allow" },
+    { "action": "edit", "resource": "*.env.sample", "effect": "allow" },
+    { "action": "edit", "resource": "*.env.*.sample", "effect": "allow" }
+  ],
+  "agents": {
+    "worker": {
+      "description": "Implements a single spec task in an assigned worktree",
+      "mode": "primary",
+      "permissions": [
+        { "action": "external_directory", "resource": "~/Worktrees/*", "effect": "allow" },
+        { "action": "edit", "resource": "~/Worktrees/*", "effect": "allow" }
+      ]
+    }
+  },
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": {
+        "qwen3.6:35b-a3b-coding-mxfp8": {
+          "name": "Qwen 3.6 (35b-a3b)"
+        },
+	"gemma4:12b-mlx": {
+	  "name": "Gemma 4 (12b)"
+	},
+	"ornith:35b": {
+	  "name": "Ornith (35b)"
+	},
+	"qwen3.8:27b-mlx": {
+	  "name": "Qwen 3.8 (27b)"
+	},
+	"qwen4:35b-a3b-dflash2-nvfp4": {
+          "name": "Qwen 4 (35b-a3b)"
+        }
+      }
     },
-    "grep": "allow",
-    "glob": "allow",
-    "lsp": "allow",
-    "todowrite": "allow"
+    "llama.cpp": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "llama-server",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1"
+      },
+      "models": {
+        "ggml-org/Qwen3.6-35B-A3B-GGUF": {
+          "name": "Qwen3.6 (35b-a3b)",
+          "limit": {
+            "context": 128000,
+            "output": 65536
+          }
+        },
+	"unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF": {
+	  "name": "Qwen3.6 Coder (30b-a3b)",
+	  "limit": {
+	    "context": 128000,
+	    "output": 65536
+	  }
+	}
+      }
+    }
   }
 }
 
